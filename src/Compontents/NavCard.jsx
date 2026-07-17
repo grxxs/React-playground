@@ -1,5 +1,5 @@
 export default function NavCard({ name, componentName }) {
-  const fileName = `../public/${name}.png`;
+  const fileName = `${import.meta.env.BASE_URL}${name}.png`;
   return (
     <div className="navComponent">
       <img src={fileName} alt="component photo" className="componentPhoto" />

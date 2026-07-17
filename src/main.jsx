@@ -17,51 +17,29 @@ import ToDo from "./Pages/ToDo.jsx";
 import Clock from "./Pages/Clock.jsx";
 import Snake from "./Pages/Snake.jsx";
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <App />,
+      errorElement: <Error />,
+      children: [
+        { index: true, element: <MainPage /> }, // strona główna
+        { path: "test", element: <Content /> },
+        { path: "food-list", element: <FoodList /> },
+        { path: "cards", element: <Cards /> },
+        { path: "cars", element: <CarCounter /> },
+        { path: "colors", element: <Colors /> },
+        { path: "to-do", element: <ToDo /> },
+        { path: "clock", element: <Clock /> },
+        { path: "snake", element: <Snake /> },
+      ],
+    },
+  ],
   {
-    path: "/",
-    element: <App />,
-    errorElement: <Error />,
-    children: [
-      {
-        path: "/test",
-        element: <Content />,
-      },
-      {
-        path: "/",
-        element: <MainPage />,
-      },
-      {
-        path: "/food-list",
-        element: <FoodList />,
-      },
-      {
-        path: "/cards",
-        element: <Cards />,
-      },
-      {
-        path: "/cars",
-        element: <CarCounter />,
-      },
-      {
-        path: "/colors",
-        element: <Colors />,
-      },
-      {
-        path: "/to-do",
-        element: <ToDo />,
-      },
-      {
-        path: "/clock",
-        element: <Clock />,
-      },
-      {
-        path: "/snake",
-        element: <Snake />,
-      },
-    ],
+    basename: "/React-playground/",
   },
-]);
+);
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
