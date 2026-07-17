@@ -1,0 +1,136 @@
+.menuText {
+  font-family: "Equilibrium", monospace;
+  font-size: 78px;
+  margin: 0;
+  line-height: 1;
+}
+
+.menuButton {
+  border: none;
+  background-color: #ac6;
+  font-family: "Equilibrium", monospace;
+  font-size: 36px;
+  cursor: pointer;
+  width: 90px;
+}
+
+.menuButton:hover {
+  opacity: 0.4;
+}
+
+.gameWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: 20px;
+}
+
+.gameBoard {
+  display: grid;
+  grid-template-columns: repeat(20, 28px);
+  width: 560px;
+  height: 560px;
+  outline: 4px solid rgba(0, 0, 0, 0.75);
+  background-color: #ac6;
+  position: relative;
+  box-shadow: inset 0px 0px 40px rgba(48, 80, 0, 0.301);
+}
+
+.gameCell {
+  height: 28px;
+  width: 28px;
+}
+
+.snakeOnCell {
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 25%;
+}
+
+.snakeOnDeath {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.appleOnCell {
+  background-image: url(../public/apple.svg);
+  background-size: 90% 90%;
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  animation-name: appear;
+  animation-duration: 520ms;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+}
+
+.appleOnDeath {
+  opacity: 0.25;
+}
+
+@keyframes appear {
+  0% {
+    scale: 0.1;
+  }
+  45% {
+    scale: 0.9;
+  }
+  60% {
+    scale: 0.8;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.gameMenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height: 50%;
+}
+
+.gameMenuGameRunning {
+  display: none;
+}
+
+.gameOver {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height: 50%;
+}
+
+.gameOver > h1 {
+  font-size: 57px;
+}
+
+.gameOver > h2 {
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+.gameOver > button {
+  width: 180px;
+}
+
+.gameOverHidden {
+  display: none;
+}
+
+.scoreCounter {
+  font-size: 24px;
+}
